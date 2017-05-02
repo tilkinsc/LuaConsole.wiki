@@ -5,7 +5,7 @@ https://www.lua.org/download.html
 
 ```ini
 cd src
-gcc -O2 -Wall -G0 -c *.c
+gcc -O2 -Wall -g0 -c *.c
 del lua.o
 del luac.o
 ar rsc liblua.a *.o
@@ -19,12 +19,12 @@ If you are feeling exceptionally risky, you can execute,
 
 ```ini
 cd src
-gcc -O2 -Wall -G0 -c *.c
+gcc -O2 -Wall -g0 -c *.c
 del luac.o
-gcc -O2 -Wall -G0 -o lua.exe *.o
-gcc -O2 -Wall -G0 -c luac.o
+gcc -O2 -Wall -g0 -o lua.exe *.o
+gcc -O2 -Wall -g0 -c luac.o
 del lua.o
-gcc -O2 -Wall -G0 -o luac.exe *.o
+gcc -O2 -Wall -g0 -o luac.exe *.o
 ```
 
 to get the lua.exe and luac.exe and put them in /bin
@@ -35,8 +35,8 @@ to get the lua.exe and luac.exe and put them in /bin
 
 #### Manually
 ```ini
-gcc -O2 -Wall -G0 -c *.c
-gcc -O2 -Wall -G0 -o luaconsole.exe *.o -llua
+gcc -O2 -Wall -g0 -c *.c
+gcc -O2 -Wall -g0 -o luaconsole.exe *.o -llua
 ```
 
 #### IDE
