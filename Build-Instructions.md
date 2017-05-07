@@ -1,7 +1,9 @@
 
-### Download and install lua into your environment
+## Download and install lua into your environment
 
 https://www.lua.org/download.html
+
+Compile the src folder
 
 ```ini
 cd src
@@ -29,22 +31,23 @@ gcc -O2 -Wall -g0 -o luac.exe *.o
 
 to get the lua.exe and luac.exe and put them in /bin
 
-### Download this repository's src
+## Download this repository's src
 
-### Build the repository's src
+Go to the Code and download as a zip, or use console and git clone https://github.com/Hydroque/LuaConsole
 
-#### Manually
+## Build the repository's src
+
+Navigate to the downloaded LuaConsole src folder
+
+### Manually
 ```ini
 gcc -O2 -Wall -g0 -c *.c
 gcc -O2 -Wall -g0 -o luaconsole.exe *.o -llua
 ```
 
-#### IDE
+### IDE
 
-##### Create a project
-
-##### Import files
-
-##### Link up liblua.a
-
-##### Build
+1. Create a project
+2. Import files
+3. Link up liblua.a
+4. Build
