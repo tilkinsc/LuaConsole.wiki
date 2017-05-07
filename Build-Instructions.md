@@ -29,7 +29,8 @@ del lua.o
 gcc -O2 -Wall -g0 -o luac.exe *.o
 ```
 
-to get the lua.exe and luac.exe and put them in /bin
+to get the lua.exe and luac.exe and put them in /bin <br>
+however, it is good just to keep luac.exe for compiling lua files.
 
 ## Download this repository's src
 
