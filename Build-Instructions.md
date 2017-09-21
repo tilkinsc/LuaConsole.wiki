@@ -36,11 +36,15 @@ gcc -O2 -Wall -g0 -o luac.exe *.o
 
 to get the lua.exe and luac.exe and put them in /bin <br>
 however, it is good just to keep luac.exe for compiling lua files. <br>
-This program runs compiled lua files, but doesn't compile them.
+
+This repository runs compiled lua files, but doesn't compile them.
 
 ## Download this repository's src
 
-Go to the Code and download as a zip, or use console and git clone https://github.com/Hydroque/LuaConsole
+Go to the Code and download as a zip, or use console and...
+```ini
+git clone https://github.com/Hydroque/LuaConsole
+```
 
 ## Build the repository's src
 
