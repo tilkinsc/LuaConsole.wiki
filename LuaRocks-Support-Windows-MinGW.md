@@ -27,7 +27,6 @@ REM I keep my luaw LuaConsoleW executable in my path, should be on line 12 or so
 ```
 #!/usr/bin/env lua
 
-print(command)
 if(type(command) == "string")then
 	local temp = {}
 	command = command:gsub("[^%s]+", function(str)
