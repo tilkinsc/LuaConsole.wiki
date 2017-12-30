@@ -2,7 +2,7 @@
 2. Download luarocks latest
 3. cd in cmd to luarocks
 4. Run `install /F /MW /L`, installs to `C:\Program Files (x86)\LuaRocks`
-5. Delete all lua5.1 executables, manifest, and lua51.dll, and everything in `\include`
+5. Delete all lua5.1 executables, MSVCRT stuff, manifest, and lua51.dll, and everything in `\include`
 6. Add in your own version lua.dll or liblua.a, add all needed lua headers into include
 7. Rename config-5.1.lua to match your version (config-5.1, config-5.2, etc), and
 8. Edit it
