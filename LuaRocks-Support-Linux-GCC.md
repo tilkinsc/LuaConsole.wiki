@@ -67,4 +67,4 @@ command_line.run_command(table.unpack(command))
 "luaw" "/usr/local/bin/luarocks_init.lua" "-Dcommand=$1 $2"
 
 ```
-12. You might want to configure all of this so that luarocks_init.lua resides in `/usr/local/share/lua/5.x/luarocks/core`
+12. You might want to configure all of this so that luarocks_init.lua resides in `/usr/local/share/lua/5.x/luarocks/core` and perhaps change the installation directories to `$HOME` so you don't have to sudo every time
