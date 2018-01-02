@@ -1,7 +1,7 @@
 # Download and Install Lua5.x.x
 
 ### Windows
-1. [http://www.lua.org/ftp/](Get Lua Here), unzip it lua-5.3.4 is a good choice 
+1. [Get Lua Here](http://www.lua.org/ftp/), unzip it lua-5.3.4 is a good choice 
 2. cd into unzipped folder
 3. `make mingw`
 4. `make install`
