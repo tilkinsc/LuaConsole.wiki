@@ -5,101 +5,88 @@
 2. cd into unzipped folder
 3. `make mingw`
 4. `make install`
-5. OR yourself
+5. OR yourself (this is for lua5.3.x version, translate accordingly - its important)
 ```
 cd src
-REM remove -DLUA_COMPAT_5_2 if using 5.2, perhaps change to -DLUA_COMPAT_5_1
+
+REM static library; lua/luac clutter liblua53.a and error multidef due to int main()
 gcc -O2 -g0 -Wall -DLUA_COMPAT_5_2 -DLUA_USE_WINDOWS -c *.c
-
-REM static link library, good for LuaConsole, bad for compatibility with LuaRocks
-REM lua/luac clutter liblua.a and error multidef due to int main()
 del lua.o
 del luac.o
-ar rcs -o liblua.a
+ar rcs -o liblua53.a *.o
 
-REM shared library, rather have it static linked for LuaConsole, good for compatibility with LuaRocks
+REM shared library; lua/luac clutter liblua53.dll.a and lua53.dll, and error multidef due to int main()
 gcc -O2 -g0 -Wall -DLUA_COMPAT_5_2 -DLUA_BUILD_AS_DLL -DLUA_USE_WINDOWS -c *.c
-REM lua/luac clutter lua.dll and error multidef due to int main()
 del lua.o
 del luac.o
-gcc -shared -O2 -g0 -Wl,--out-implib,liblua.dll.a -Wall -o lua.dll *.o
+gcc -s -shared -O2 -g0 -Wl,--out-implib,liblua53.dll.a -Wall -o lua53.dll *.o
 
 REM cleanup
 del *.o
 
-REM now place (liblua.a, liblua.dll.a) and lua.dll into /lib and /bin respectively in your gcc directory
-REM now place (lua.h, luaconf.h, lualib.h, lauxlib.h, lua.hpp) into /include in your gcc directory
-REM probably want to just copy so you have backups
+REM liblua53.dll.a goes in mingw's lib folder or have it next to all binaries depending on it
+REM liblua53.a goes in mingw's lib folder or have it next to all binaries depending on it
+REM lua53.dll goes in C:\Windows\System32 or have it next to all binaries depending on it
 cd ..
 ```
 
 ### Linux
-1. `curl -R -O -L http://www.lua.org/ftp/%s.tar.gz` lua-5.3.4.tar.gz is a good choice
-2. `tar xzf %s.tar.gz` lua-5.3.4.tar.gz is a good choice
+1. `curl -R -O -L http://www.lua.org/ftp/lua-5.3.4.tar.gz`
+2. `tar xzf lua-5.3.4.tar.gz`
 3. `make linux`
 4. `make install`
-5. OR yourself
+5. OR yourself (this is for lua5.3.x version, translate accordingly - its important)
 ```
 cd src
-# remove -DLUA_COMPAT_5_2 if using 5.2, perhaps change to -DLUA_COMPAT_5_1
+
+# static library; lua/luac clutter liblua53.a and error multidef due to int main()
 gcc -O2 -g0 -Wall -DLUA_COMPAT_5_2 -DLUA_USE_LINUX -c *.c
-
-# static link library, good for LuaConsole, bad for compatibility with LuaRocks
-# lua/luac clutter liblua.a and error multidef due to int main()
 rm lua.o
 rm luac.o
-ar rcs -o liblua.a
+ar rcs -o liblua.a *.o
 
-# remove -DLUA_COMPAT_5_2 if using 5.2, perhaps change to -DLUA_COMPAT_5_1
+# shared library; lua/luac clutter liblua53.so.a and lua53.so, and error multidef due to int main()
 gcc -O2 -g0 -Wall -fPIC -DLUA_COMPAT_5_2 -DLUA_BUILD_AS_DLL -DLUA_USE_LINUX -c *.c
-
-# shared library, rather have it static linked for LuaConsole, good for compatibility with LuaRocks
-# lua/luac clutter lua.so and error multidef due to int main()
 rm lua.o
 rm luac.o
-gcc -shared -O2 -g0 -Wall -Wl,-E,--out-implib,liblua.dll.a -fPIC -o lua.so *.o -lm -ldl
+gcc -s -shared -O2 -g0 -Wall -Wl,-E,--out-implib,liblua53.so.a -fPIC -o lua53.so *.o -lm -ldl
 
 # cleanup
 rm *.o
 
-# now place (liblua.a, liblua.dll.a) and lua.so into /usr/lib and /usr/bin respectively
-# now place (lua.h, luaconf.h, lualib.h, lauxlib.h, lua.hpp) into /usr/include
-# probably want to just copy so you have backups
+# liblua53.so.a goes in /usr/lib or have it next to all binaries depending on it
+# liblua53.a goes in /usr/lib or have it next to all binaries depending on it
+# lua53.so goes in /usr/lib or have it next to all binaries depending on it
 cd ..
 ```
 
 ### Mac OSX
-1. `curl -R -O -L http://www.lua.org/ftp/%s.tar.gz` lua-5.3.4.tar.gz is a good choice
-2. `tar xzf %s.tar.gz` lua-5.3.4.tar.gz is a good choice
+1. `curl -R -O -L http://www.lua.org/ftp/lua-5.3.4.tar.gz`
+2. `tar xzf lua-5.3.4.tar.gz`
 3. `make macosx`
 4. `make install`
-5. OR yourself
+5. OR yourself (this is for lua5.3.x version, translate accordingly - its important)
 ```
 cd src
-# remove -DLUA_COMPAT_5_2 if using 5.2, perhaps change to -DLUA_COMPAT_5_1
+
+# static library; lua/luac clutter liblua53.a and error multidef due to int main()
 gcc -O2 -g0 -Wall -DLUA_COMPAT_5_2 -DLUA_USE_MACOSX -c *.c
-
-# static link library, good for LuaConsole, bad for compatibility with LuaRocks
-# lua/luac clutter liblua.a and error multidef due to int main()
 rm lua.o
 rm luac.o
-ar rcs -o liblua.a
+ar rcs -o liblua.a *.o
 
-# remove -DLUA_COMPAT_5_2 if using 5.2, perhaps change to -DLUA_COMPAT_5_1
+# shared library; lua/luac clutter liblua53.so.a and lua53.so, and error multidef due to int main()
 gcc -O2 -g0 -Wall -DLUA_COMPAT_5_2 -DLUA_BUILD_AS_DLL -DLUA_USE_MACOSX -c *.c
-
-# shared library, prefer static linked for LuaConsole, good for compatibility with LuaRocks
-# lua/luac clutter lua.so and error multidef due to int main()
 rm lua.o
 rm luac.o
-gcc -shared -O2 -g0 -Wall -Wl,-E,--out-implib,liblua.dll.a -o lua.so *.o -lm -ldl
+gcc -s -shared -O2 -g0 -Wall -Wl,-E,--out-implib,liblua53.so.a -o lua53.so *.o -lm -ldl
 
 # cleanup
 rm *.o
 
-# now place (liblua.a, liblua.dll.a) and lua.so into /usr/lib and /usr/bin respectively
-# now place (lua.h, luaconf.h, lualib.h, lauxlib.h, lua.hpp) into /usr/include
-# probably want to copy so you have backups
+# liblua53.so.a goes in /usr/lib or have it next to all binaries depending on it
+# liblua53.a goes in /usr/lib or have it next to all binaries depending on it
+# lua53.so goes in /usr/lib or have it next to all binaries depending on it
 cd ..
 ```
 
@@ -108,26 +95,29 @@ cd ..
 # Build and Install LuaConsole
 
 ### Windows
-1. remove lua and luac (don't have to remove luac) from where ever they may reside (`where lua && where luac`)
-2. `git clone https://github.com/Hydroque/LuaConsole`
-3. `cd LuaConsole`
-4. `build.bat`
-4.1 if you chose to not remove lua.exe immediately and its in path, `lua build.bat`
-4.2 however, when you do this, I advise you to edit build_setup.lua and change 'debug = false'
-5. up to 4 programs will be built to LuaConsole/bin, if there is 4: lua.exe and luaw.exe lack the additions
-5.1 if you ran `lua build.bat` then you will just get lua.exe and luaw.exe
-6. name lua_add.exe and luaw_add.exe to lua.exe and luaw.exe, if applicable
-7. copy lua.exe and luaw.exe to somewhere in your path for easier access
-8. check out [this](https://github.com/Hydroque/LuaConsole/wiki/Windows-Bonus---Flashy-Icons-and-Ease-of-Open)
+1. `git clone https://github.com/Hydroque/LuaConsole`
+2. `cd LuaConsole`
+3. `build.bat`
+3.1 note: if you already have it installed, run `luaw build.lua -Dplat=Windows`
+3.1.2 note: if you already have old lua console installed, define plat as a global variable then `dofile("build.lua")`
+4. 2 programs will be built to `LuaConsole\Release\bin`
+5. copy lua.exe and luaw.exe to somewhere in your path for easier access
+6. check out [this](https://github.com/Hydroque/LuaConsole/wiki/Windows-Bonus---Flashy-Icons-and-Ease-of-Open) for more advanced and lovely usage
 
 ### Linux
-1. remove lua and luac (don't have to remove luac) from /usr/bin
-2. `git clone https://github.com/Hydroque/LuaConsole`
-3. `cd LuaConsole`
-4. `./build.sh`
-5. the program will be built to LuaConsole/bin
-6. you can delete LuaConsole/bin/lua and LuaConsole/bin/luaw in favor for the _add variants
-7. copy lua_add and luaw_add to $HOME/opt/LuaConsole, rename to lua and luaw
+1. `git clone https://github.com/Hydroque/LuaConsole`
+2. `cd LuaConsole`
+3. `./build.sh`
+3.1 note: if you already have it installed, run `luaw build.lua -Dplat=Linux`
+3.1.2 note: if you already have old lua console installed, define plat as a global variable then `dofile("build.lua")`
+4. 2 binaries will be built to `LuaConsole/Release/bin`
+5. copy binaries lua and luaw to $HOME/opt/LuaConsole
 
 ### MacOSX
-1. Follow linux above
+1. `git clone https://github.com/Hydroque/LuaConsole`
+2. `cd LuaConsole`
+3. `./build.sh`
+3.1 note: if you already have it installed, run `luaw build.lua -Dplat=MacOSX`
+3.1.2 note: if you already have old lua console installed, define plat as a global variable then `dofile("build.lua")`
+4. 2 binaries will be built to `LuaConsole/Release/bin`
+5. copy binaries lua and luaw to $HOME/opt/LuaConsole
