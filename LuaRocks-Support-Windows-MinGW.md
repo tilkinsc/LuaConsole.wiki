@@ -1,16 +1,16 @@
-1. Download lua version of choice or collect the .dll you used to build LuaConsole
+1. Download lua version of choice or collect the lua5x.dll and liblua5x.dll.a you used to build LuaConsole
 2. Download luarocks latest
 3. cd in cmd to luarocks
 4. Run `install /F /MW /L`, installs to `C:\Program Files (x86)\LuaRocks`
-5. Delete all lua5.1 executables, MSVCRT stuff, manifest, and lua51.dll, and everything in `\include`
-6. Add in your own version lua5x.dll, add all needed lua headers into include
+5. Delete all lua51 executables, MSVCRT stuff, manifest, and lua51.dll, and everything in `\include`
+6. Add in your own version of lua5x.dll liblua5x.dll.a, add all needed lua headers into include
 7. Rename config-5.1.lua to match your version (config-5.1, config-5.2, etc), and
 8. Edit it
 ```
 variables = {
 	CC = "gcc"; -- your gcc name
 	LD = "gcc"; -- your gcc name
-    LUALIB = 'lua53.dll'; -- name of added library
+    LUALIB = 'lua53.dll'; -- name of added library, use liblua5x.dll.a file if available
 }
 ```
 9. Edit `lua\luarocks\site_config.lua`
