@@ -98,26 +98,26 @@ cd ..
 1. `git clone https://github.com/Hydroque/LuaConsole`
 2. `cd LuaConsole`
 3. `build.bat`
-3.1 note: if you already have it installed, run `luaw build.lua -Dplat=Windows`
-3.1.2 note: if you already have old lua console installed, define plat as a global variable then `dofile("build.lua")`
-4. 2 programs will be built to `LuaConsole\Release\bin`
-5. copy lua.exe and luaw.exe to somewhere in your path for easier access
+3.1 already installed? `luaw build.lua -Dplat=Windows`
+3.2 have lua? `plat = "Windows"; dofile("build.lua")`
+4. 2 binaries will be built to `LuaConsole\Release\bin` or `LuaConsole\Debug\bin`
+5. copy luaw.exe and luaadd.dll to somewhere in your path for easier access
 6. check out [this](https://github.com/Hydroque/LuaConsole/wiki/Windows-Bonus---Flashy-Icons-and-Ease-of-Open) for more advanced and lovely usage
 
 ### Linux
 1. `git clone https://github.com/Hydroque/LuaConsole`
 2. `cd LuaConsole`
 3. `./build.sh`
-3.1 note: if you already have it installed, run `luaw build.lua -Dplat=Linux`
-3.1.2 note: if you already have old lua console installed, define plat as a global variable then `dofile("build.lua")`
+3.1 already installed? `luaw build.lua -Dplat=Linux`
+3.2 have lua? `plat = "Linux"; dofile("build.lua")`
 4. 2 binaries will be built to `LuaConsole/Release/bin`
-5. copy binaries lua and luaw to $HOME/opt/LuaConsole
+5. copy binaries to `$HOME/opt/LuaConsole`
 
 ### MacOSX
 1. `git clone https://github.com/Hydroque/LuaConsole`
 2. `cd LuaConsole`
 3. `./build.sh`
-3.1 note: if you already have it installed, run `luaw build.lua -Dplat=MacOSX`
-3.1.2 note: if you already have old lua console installed, define plat as a global variable then `dofile("build.lua")`
+3.1 already installed? `luaw build.lua -Dplat=MacOSX`
+3.2 have lua? `plat = "MacOSX"; dofile("build.lua")`
 4. 2 binaries will be built to `LuaConsole/Release/bin`
-5. copy binaries lua and luaw to $HOME/opt/LuaConsole
+5. copy binaries to `$HOME/opt/LuaConsole`
