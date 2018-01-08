@@ -94,12 +94,18 @@ cd ..
 
 # Build and Install LuaConsole
 
+### All
+1. `git clone https://github.com/Hydroque/LuaConsole`
+2. `make PLAT=` and either put `Windows` or `Unix`
+3. copy binaries from bin/Debug/ to appropriate place
+4. align your path how you want it
+
 ### Windows
 1. `git clone https://github.com/Hydroque/LuaConsole`
 2. `cd LuaConsole`
 3. `build.bat`
 3.1 already installed? `luaw build.lua -Dplat=Windows`
-3.2 have lua? `plat = "Windows"; dofile("build.lua")`
+3.2 have lua? `plat = "Windows"; dofile("build.lua")`, but you need luaadd.dll
 4. 2 binaries will be built to `LuaConsole\Release\bin` or `LuaConsole\Debug\bin`
 5. copy luaw.exe and luaadd.dll to somewhere in your path for easier access
 6. check out [this](https://github.com/Hydroque/LuaConsole/wiki/Windows-Bonus---Flashy-Icons-and-Ease-of-Open) for more advanced and lovely usage
@@ -109,7 +115,7 @@ cd ..
 2. `cd LuaConsole`
 3. `./build.sh`
 3.1 already installed? `luaw build.lua -Dplat=Linux`
-3.2 have lua? `plat = "Linux"; dofile("build.lua")`
+3.2 have lua? `plat = "Linux"; dofile("build.lua")`, but you need luaadd.so
 4. 2 binaries will be built to `LuaConsole/Release/bin`
 5. copy binaries to `$HOME/opt/LuaConsole`
 
@@ -118,6 +124,6 @@ cd ..
 2. `cd LuaConsole`
 3. `./build.sh`
 3.1 already installed? `luaw build.lua -Dplat=MacOSX`
-3.2 have lua? `plat = "MacOSX"; dofile("build.lua")`
+3.2 have lua? `plat = "MacOSX"; dofile("build.lua")`, but you need luaadd.so
 4. 2 binaries will be built to `LuaConsole/Release/bin`
 5. copy binaries to `$HOME/opt/LuaConsole`
