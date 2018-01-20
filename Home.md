@@ -3,7 +3,7 @@ Welcome to LuaConsole Wiki!
 ### Usage
 ```
 C:\git\LuaConsole>bin\Debug\luaw.exe --help
-LuaConsole | Version: 1/16/2018
+LuaConsole | Version: 1/20/2018
 
 Lua 5.1 Copyright (C) 1994-2008 Lua.org, PUC-Rio
 LuaConsole Copyright (C) 2017-2018, Hydroque
