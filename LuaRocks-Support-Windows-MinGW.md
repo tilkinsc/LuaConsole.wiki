@@ -2,10 +2,11 @@
 2. Download luarocks latest
 3. cd in cmd to luarocks
 4. Run `install /F /MW /L`, installs to `C:\Program Files (x86)\LuaRocks`
-5. Delete all lua51 executables, MSVCRT stuff, manifest, and lua51.dll, and everything in `\include`
-6. Add in your own version of lua5x.dll liblua5x.dll.a, add all needed lua headers into include
-7. Rename config-5.1.lua to match your version (config-5.1, config-5.2, etc), and
-8. Edit it
+4.1 if you downloaded the lua version of choice, you may run `install /F /MW`
+4.1.1 Delete all lua51 executables, MSVCRT stuff, manifest, and lua51.dll, and everything in `\include`
+5. Add in your own version of lua5x.dll liblua5x.dll.a, add all needed lua headers into include
+6. Rename config-5.1.lua to match your version (config-5.1, config-5.2, etc), and
+7. Edit it
 ```
 variables = {
 	CC = "gcc"; -- your gcc name
@@ -13,17 +14,17 @@ variables = {
     LUALIB = 'lua53.dll'; -- name of added library, use liblua5x.dll.a file if available
 }
 ```
-9. Edit `lua\luarocks\site_config.lua`
+8. Edit `lua\luarocks\site_config.lua`
 ```
 site_config.LUA_INTERPRETER=[[luaw]] -- name of lua interpreter exe
 site_config.LUAROCKS_UNAME_S=[[MINGW]]
 ```
-10. Edit `luarocks.bat` to point to your LuaConsoleW executable, and pass the arguments correctly
+9. Edit `luarocks.bat` to point to your LuaConsoleW executable, and pass the arguments correctly
 ```
 REM I keep my luaw LuaConsoleW executable in my path, this should be on line 12 or something
 "luaw" "C:\Program Files (x86)\LuaRocks\luarocks.lua" "-bc" "-n" %*
 ```
-12. Ensure that LuaRocks is in path for both `\_ENV.package` your environment variable path, easy just to have a batch file and load it once per instance of cmd. However, actually setting an environment variable to add using 'Using' [program](https://gist.github.com/Hydroque/f6718ca61d76085b064c3dca02f96017) by `using %env\_var%` is a better choice. That way you can also work on exporting a lot of things out of your path that doesn't need to be in there.
+10. Ensure that LuaRocks is in path for both `\_ENV.package` your environment variable path, easy just to have a batch file and load it once per instance of cmd. However, actually setting an environment variable to add using 'Using' [program](https://gist.github.com/Hydroque/f6718ca61d76085b064c3dca02f96017) by `using %env\_var%` is a better choice. That way you can also work on exporting a lot of things out of your path that doesn't need to be in there.
 ```
 @echo off
 
