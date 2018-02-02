@@ -1,5 +1,5 @@
 # PUC-Lua LuaConsole
-1. `git clone https://github.com/Hydroque/LuaConsole.git/`
+1. `git clone https://github.com/tilkinsc/LuaConsole.git/`
 2. Download Lua from [Lua FTP](https://www.lua.org/ftp/)
 3. Extract and `cd` into downloaded lua
 4. `make PLAT=\# -j 4` replace `\#` with your platform `aix bsd c89 freebsd generic linux macosx mingw posix solaris`
@@ -22,7 +22,7 @@
 11. Copy the binaries in bin/Debug or to wherever you need them, res folder provides a test example
 
 # LuaJIT LuaConsole
-1. `git clone https://github.com/Hydroque/LuaConsole.git/`
+1. `git clone https://github.com/tilkinsc/LuaConsole.git/`
 2. `git clone http://luajit.org/git/luajit-2.0.git`
 3. `cd luajit-2.0`
 4. On unix, `make -j 4` and `sudo make install` and `sudo ldconfig` On windows, `make -j 4` copy `lua51.dll` to LuaConsole/dll.
