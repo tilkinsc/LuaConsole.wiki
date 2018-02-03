@@ -14,5 +14,5 @@ return site_config
 6. Edit `/usr/local/bin/luarocks` change shebang
 ```bash
 #!/bin/sh
-":" //# comment; exec /usr/bin/env "luaw" "-Tc" "-n" '$*'
+":" //# comment; exec /usr/bin/env "luaw" "-n" '$*'
 ```
