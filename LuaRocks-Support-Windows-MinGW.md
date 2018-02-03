@@ -11,7 +11,7 @@ Replace the x's below name with your version.
 5. Add in your own version of lua5x.dll liblua5x.dll.a to the root, add all needed lua headers into `\include\`
 6. Rename `config-5.x.lua` to match your version (config-5.1 (5.1 for jit), config-5.2, etc)
 7. Edit `config-5.x.lua`
-```
+```lua
 variables = {
 	CC = "gcc"; -- your gcc name, mingw32 uses mingw32-gcc and the like
 	LD = "gcc"; -- your gcc name
@@ -20,18 +20,18 @@ variables = {
 }
 ```
 8. Edit `lua\luarocks\site_config.lua`
-```
+```lua
 site_config.LUA_INTERPRETER=[[luaw]] -- name of lua interpreter exe
 site_config.LUAROCKS_UNAME_S=[[MINGW]]
 ```
 9. Edit `luarocks.bat` to point to your `luaw.exe` executable, and pass the arguments correctly
-```
+```batch
 REM I keep my luaw.exe in my %path%, this should be on line 12 or something
 "luaw" "C:\Program Files (x86)\LuaRocks\luarocks.lua" "-Tc" "-n" %*
 ```
 10. Ensure LuaRocks is in your %path%. Check out [using.bat](https://gist.github.com/Hydroque/f6718ca61d76085b064c3dca02f96017) so you can use `using %luarocks%` to keep environment variables clean.
 11. Ensure LuaRocks packages are in %LUA_PATH% and %LUA_CPATH% or you won't be able to use downloaded LuaRocks packages without setting `package.cpath` or `package.path` in-lua. Try the command `luarocks.bat path --bin` if you are wondering how I made the batch script. This doesn't work with self-contained installations, edit it as necessary. This will have to be run every time you use LuaRocks unless you make it final by setting it in your environment variables. (Which is why I recommend `using.bat` above). Keeps everything clean and organized.
-```
+```batch
 @echo off
 
 set lua_ver_str=5.3
