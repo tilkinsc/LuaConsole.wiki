@@ -2,8 +2,8 @@ Welcome to LuaConsole Wiki!
 
 ### Usage
 ```
-C:\git\LuaConsole>bin\Debug\luaw.exe -?
-LuaConsole | Version: 1/20/2018
+c:\git\LuaConsole>bin\Release\luaw.exe --help
+LuaConsole | Version: 8/21/2018
 
 Lua 5.1 Copyright (C) 1994-2008 Lua.org, PUC-Rio
 LuaConsole Copyright (C) 2017-2018, Cody Tilkins
@@ -11,7 +11,7 @@ LuaJIT 2.0.5 Copyright (C) 2005-2017 Mike Pall http://luajit.org/
 
 Supports Lua5.3, Lua5.2, Lua5.1, LuaJIT5.1
 
-Usage: luaw.exe [FILE] [-v] [-r] [-R] [-s PATH] [-p] [-c] [-Dvar=val]
+Usage: luaw.exe [FILES] [-v] [-r] [-R] [-s PATH] [-p] [-c] [-Dvar=val]
         [-Dtb.var=val] [-Lfile.lua] [-Llualib.dll] [-t{a,b}] [-r "string"]
         [-R "string"] [-j{cmd,cmd=arg},...]
         [-O{level,+flag,-flag,cmd=arg}] [-b{l,s,g,n,t,a,o,e,-} {IN,OUT}]
@@ -29,6 +29,8 @@ Usage: luaw.exe [FILE] [-v] [-r] [-R] [-s PATH] [-p] [-c] [-Dvar=val]
                         [a]=delay arg table for file. [b]=no tuples
 -e              Executes a string as Lua Code BEFORE -l's
 -E              Executes a string as Lua Code AFTER -l's
+-               Processes input from stdin
+--              Stops processing parameters
 -j               LuaJIT  Performs a control command loads an extension module
 -O               LuaJIT  Sets an optimization level/parameters
 -b               LuaJIT  Saves or lists bytecode
