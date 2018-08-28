@@ -2,7 +2,7 @@ Welcome to LuaConsole Wiki!
 
 ### Usage
 ```
-c:\git\LuaConsole>bin\Release\luaw.exe --help
+C:\git\LuaConsole>bin\Release\luaw.exe --help
 LuaConsole | Version: 8/21/2018
 
 Lua 5.1 Copyright (C) 1994-2008 Lua.org, PUC-Rio
@@ -13,9 +13,8 @@ Supports Lua5.3, Lua5.2, Lua5.1, LuaJIT5.1
 
 Usage: luaw.exe [FILES] [-v] [-r] [-R] [-s PATH] [-p] [-c] [-Dvar=val]
         [-Dtb.var=val] [-Lfile.lua] [-Llualib.dll] [-t{a,b}] [-r "string"]
-        [-R "string"] [-j{cmd,cmd=arg},...]
-        [-O{level,+flag,-flag,cmd=arg}] [-b{l,s,g,n,t,a,o,e,-} {IN,OUT}]
-        [-?] [-n {arg1 ...}]
+        [-R "string"] [-j{cmd,cmd=arg},...] [-O{level,+flag,-flag,cmd=arg}]
+        [-b{l,s,g,n,t,a,o,e,-} {IN,OUT}][-?] [-n {arg1 ...}]
 
 -v              Prints the Lua version in use
 -r              Prevents lua core libraries from loading
@@ -31,9 +30,9 @@ Usage: luaw.exe [FILES] [-v] [-r] [-R] [-s PATH] [-p] [-c] [-Dvar=val]
 -E              Executes a string as Lua Code AFTER -l's
 -               Processes input from stdin
 --              Stops processing parameters
--j               LuaJIT  Performs a control command loads an extension module
--O               LuaJIT  Sets an optimization level/parameters
--b               LuaJIT  Saves or lists bytecode
+-j               [LuaJIT] Performs a control command loads an extension module
+-O               [LuaJIT] Sets an optimization level/parameters
+-b               [LuaJIT] Saves or lists bytecode
 -? --help       Displays this help message
 -n              Start of parameter section
 ```
