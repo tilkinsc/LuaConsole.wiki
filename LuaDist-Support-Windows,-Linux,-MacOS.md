@@ -19,7 +19,8 @@ setx LUA_PATH C:\LuaDist\lib\lua\?.lua;%LUA_PATH%
 setx LUAC_PATH C:\LuaDist\lib\lua\?.dll;%LUA_CPATH%
 ```
 
-## Unix (Guessing where you installed LuaDist, assuming `/usr/local/bin` and `/usr/local/lib)`:  
+## Unix:  
+(Guessing where you installed LuaDist, assuming `/usr/local/bin` and `/usr/local/lib)`  
 ```bash
 export LUA_PATH=/usr/local/lib/lua/?.lua:$LUA_PATH
 export LUA_CPATH=/usr/local/lib/lua/?.so:$LUA_CPATH
