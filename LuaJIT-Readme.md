@@ -3,5 +3,5 @@ So I [put up some issue](https://github.com/LuaJIT/LuaJIT/issues/387#event-14507
 LuaJIT is forked from lua51 and has [a lot of issues](https://github.com/LuaJIT/LuaJIT/issues/387#event-1450702349)(go figure) in the 2.0 source. Some things are the exported dll name (not linux compatible), cluttered file tree, bad makefile, [bug that I issue'd and he fixed](https://github.com/LuaJIT/LuaJIT/issues/382#issuecomment-361231460) and he fixed [like an idiot](https://github.com/LuaJIT/LuaJIT/commit/03cd5aa749c1bc3bb4b7d4289236b6096cb3dc85). Below is to patch what he did, which is clearing the stack instead of popping all args pushed. Since the function is called in C, when the function `print_jit_status` is called post to pushing to the stack, it is simply cleared. I don't see any entire breakage, but keep an eye on the future versions. If you somehow push something on the stack that's left by using the execute string command, it disappears before REPL. This also breaks the usage of `print_jit_status` anywhere else in the program but that source file. So don't go exporting it by using a .h file.
 ```diff
 -  lua_settop(L, 0);  /* clear stack */
-+  lua_pop(L, lua_gettop(L) - n);
++  lua_pop(L, lua_gettop(L) - n); /* only pop args */
 ```
