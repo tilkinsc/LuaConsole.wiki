@@ -3,7 +3,7 @@ Welcome to LuaConsole Wiki!
 ### Usage
 ```
 C:\git\LuaConsole>bin\Release\luaw.exe --help
-LuaConsole | Version: 8/21/2018
+LuaConsole | Version: 8/28/2018
 
 Lua 5.1 Copyright (C) 1994-2008 Lua.org, PUC-Rio
 LuaConsole Copyright (C) 2017-2018, Cody Tilkins
@@ -14,7 +14,7 @@ Supports Lua5.3, Lua5.2, Lua5.1, LuaJIT5.1
 Usage: luaw.exe [FILES] [-v] [-r] [-R] [-s PATH] [-p] [-c] [-Dvar=val]
         [-Dtb.var=val] [-Lfile.lua] [-Llualib.dll] [-t{a,b}] [-r "string"]
         [-R "string"] [-j{cmd,cmd=arg},...] [-O{level,+flag,-flag,cmd=arg}]
-        [-b{l,s,g,n,t,a,o,e,-} {IN,OUT}][-?] [-n {arg1 ...}]
+        [-b{l,s,g,n,t,a,o,e,-} {IN,OUT}] [-?] [-n {arg1 ...}]
 
 -v              Prints the Lua version in use
 -r              Prevents lua core libraries from loading
