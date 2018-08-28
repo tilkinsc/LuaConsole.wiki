@@ -18,4 +18,4 @@ setx LUAC_PATH C:\LuaDist\lib\lua\?.dll;%LUA_CPATH%
 ```
 
 
-*NOTE:* You can always execute things from different directories in `luadist\lib\lua` by appending the folders to the module name with periods. Example: `require("socket.core")`, which loads something like `luadist\lib\lua>\socket\core.dll<`   
+*NOTE:* You can always execute things from different directories in `luadist\lib\lua` by appending the folders to the module name with periods. Example: `require("socket.core")`, which loads something like `luadist\lib\lua>>\socket\core.dll<<`   
