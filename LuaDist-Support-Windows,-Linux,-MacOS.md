@@ -11,12 +11,14 @@ A little on LuaDist:
 * LuaDist is an `.exe` and there is nothing to be done with making luaw support it except package location
 
 In order to attempt to use LuaDist packages, you will need to add the libs path to `LUA_CPATH` and `LUA_PATH`. [Here](http://www.thijsschreijer.nl/blog/?p=1025) is a little explanation. I recommend using a shell script, as you can also append more to it as you go... like library repository switching. You should add `@lua_path_cpaths.bat` as LUA_INIT environment variable then, as it will execute that file automatically for you. ALTHOUGH, you can change where it installs things, which defeats the purpose of reusing modules if its a local-to-the-project install  
+
 Windows:  
 ```batch
 @echo off
 setx LUA_PATH C:\LuaDist\lib\lua\?.lua;%LUA_PATH%
 setx LUAC_PATH C:\LuaDist\lib\lua\?.dll;%LUA_CPATH%
 ```
+
 Unix (Guessing where you installed LuaDist, assuming `/usr/local/bin` and `/usr/local/lib)`:  
 ```bash
 export LUA_PATH=/usr/local/lib/lua/?.lua:$LUA_PATH
