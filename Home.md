@@ -18,8 +18,8 @@ LuaJIT 2.0.5 Copyright (C) 2005-2017 Mike Pall http://luajit.org/
 Supports Lua5.3, Lua5.2, Lua5.1, LuaJIT5.1
 
 Usage: luaw.exe [FILES] [-v] [-r] [-R] [-s PATH] [-p] [-c] [-Dvar=val]
-        [-Dtb.var=val] [-Lfile.lua] [-Llualib.dll] [-t{a,b}] [-r "string"]
-        [-R "string"] [-j{cmd,cmd=arg},...] [-O{level,+flag,-flag,cmd=arg}]
+        [-Dtb.var=val] [-Lfile.lua] [-Llualib.dll] [-t{a,b}] [-e "string"]
+        [-E "string"] [-j{cmd,cmd=arg},...] [-O{level,+flag,-flag,cmd=arg}]
         [-b{l,s,g,n,t,a,o,e,-} {IN,OUT}] [-?] [-n {arg1 ...}]
 
 -v              Prints the Lua version in use
