@@ -9,8 +9,7 @@ LuaConsole is a CLI application designed to support lua51, lua52, lua53, and lua
 
 ### Usage
 ```
-C:\git\LuaConsole>bin\Release\luaw.exe --help
-LuaConsole | Version: 8/28/2018
+LuaConsole | Version: 9/2/2018
 
 Lua 5.1 Copyright (C) 1994-2008 Lua.org, PUC-Rio
 LuaConsole Copyright (C) 2017-2018, Cody Tilkins
