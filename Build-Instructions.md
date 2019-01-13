@@ -8,7 +8,7 @@ build.bat driver lua-x.x.x
 build.bat package lua-x.x.x
 ```
 
-# Linux
+# Linux & Mac
 ```
 ./prereqs.sh
 ./build.sh driver lua-x.x.x
