@@ -53,7 +53,7 @@ Usage: luaw [FILES] [-w] [-v] [-r] [-R] [-s PATH] [-p] [-c] [-Dvar=val]
 
 #### Method 1
 ```
-luaw -c -lres/testing.lua -Dtest=5 -n a b c
+luaw -lres/testing.lua -Dtest=5 -n a b c
 ```
 
 ```
