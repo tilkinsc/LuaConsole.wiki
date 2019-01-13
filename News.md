@@ -1,4 +1,4 @@
 
 1/13/2019 - Finally finished the dll loading  
-1/13/2019 - Created note to work on implementing the compile functionality
-1/13/2019 - Working on prettying up the code
+1/13/2019 - Created note to work on implementing the compile functionality  
+1/13/2019 - Working on prettying up the code  
