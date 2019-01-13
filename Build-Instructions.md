@@ -1,11 +1,18 @@
-# PUC-Lua LuaConsole
-1. Install desired lua version, for windows: `install_prerequisites.bat LUA53`
-2. Build using your build script, modify if you need to, for windows: `build.bat LUA53`
-3. Migrate binaries generated at \bin to somewhere
 
-# LuaJIT LuaConsole
-1. Install desired lua version, for windows: `install_prerequisites.bat LUAJIT`
-2. Build using your build script, modify if you need to, for windows: `build.bat LUAJIT`
-3. Migrate binaries generated at \bin to somewhere
+Run prereqs. See --help dialogs for additional information about each of the prereqs and build modules. Supply the lua version to build the driver to defaultly run with. Accepts lua-x.x.x or luajit. Accepts any number of package builds.
 
-Linux variants to `install_prerequisites.bat` and the cool `build.bat LUAJIT` are in works, for now you need to edit 3 parameters in build.sh to whatever you want, which is super easy. Perhaps also have to edit the makefile directly if you for some reason use it.
+# Windows
+```
+prereqs.bat
+build.bat driver lua-x.x.x
+build.bat package lua-x.x.x
+```
+
+# Linux
+```
+./prereqs.sh
+./build.sh driver lua-x.x.x
+./build.sh package lua-x.x.x
+```
+
+Use `build install DIRECTORY` to install it to a directory that already has been made. This is a self contained package, so deleting the directory will also delete the program.
