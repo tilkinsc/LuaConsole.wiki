@@ -10,7 +10,8 @@ For
 * See a cool icon on all your .lua files
 * Get a cool icon on your .exe
 * (can add ;.LUA to EXTS env variable so you don't have to type in full name to run the file, eg "run" instead of "run.lua")
-- call files like this: `luafile.lua -Dtest=5 -p -n a b c`
+- call files like this: `res/testing.lua -Dtest=5 -p -n a b c`
+- or like this: `res/testing -Dtest=5 -p -n abc`
 
 ```registry
 Windows Registry Editor Version 5.00
