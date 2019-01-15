@@ -1,6 +1,15 @@
 
 Run prereqs. See --help dialogs for additional information about each of the prereqs and build modules. Supply the lua version to build the driver to defaultly run with. Accepts lua-x.x.x or luajit. Accepts any number of package builds.
 
+# Makefile
+```
+make PLAT=Windows LUA_VER=luajit driver
+make PLAT=Windows LUA_VER=lua-5.3.5 package
+
+make PLAT=Linux LUA_VER=luajit driver
+make PLAT=Linux LUA_VER=lua-5.3.5 package
+```
+
 # Windows
 ```
 prereqs.bat
