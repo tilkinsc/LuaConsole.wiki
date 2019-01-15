@@ -15,4 +15,4 @@ build.bat package lua-x.x.x
 ./build.sh package lua-x.x.x
 ```
 
-Use `build install DIRECTORY` to install it to a directory that already has been made. This is a self contained package, so deleting the directory will also delete the program. Keep in mind that to run this program, you need to configure LD_LIBRARY_PATH or cache your installation directory with ldconfig or friends. This is a Linux dependent thing I can't fix, sorry.
+Use `build install DIRECTORY` to install it to a directory that already has been made. This is a self contained package, so deleting the directory will also delete the program. Keep in mind that to run this program, you need to configure `LD_LIBRARY_PATH` or cache your installation directory with `ldconfig` or friends. This is a Linux dependent thing I can't fix, sorry.
