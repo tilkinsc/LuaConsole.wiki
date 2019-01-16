@@ -6,6 +6,9 @@ Run prereqs. See --help dialogs for additional information about each of the pre
 make PLAT=Windows LUA_VER=luajit driver
 make PLAT=Windows LUA_VER=lua-5.3.5 package
 
+make PLAT=MSVS LUA_VER=luajit driver
+make PLAT=MSVS LUA_VER=lua-5.3.5 package
+
 make PLAT=Linux LUA_VER=luajit driver
 make PLAT=Linux LUA_VER=lua-5.3.5 package
 ```
@@ -15,6 +18,12 @@ make PLAT=Linux LUA_VER=lua-5.3.5 package
 prereqs.bat
 build.bat driver lua-x.x.x
 build.bat package lua-x.x.x
+
+REM or
+
+prereqs.bat
+build.msvs.bat driver lua-x.x.x
+build.msvs.bat package lua-x.x.x
 ```
 
 # Linux & Mac
