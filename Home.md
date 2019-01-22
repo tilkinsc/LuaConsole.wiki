@@ -22,6 +22,7 @@ Usage: luaw.exe [FILES] [-w] [-v] [-r] [-R] [-s PATH] [-p] [-c] [-Dvar=val]
 
 -w              With Lua version x.x.x
 -v              Prints the Lua version in use
+-q              Remove copyright/luajit message
 -r              Prevents lua core libraries from loading
 -R              Prevents lua environment variables from loading
 -s              Issues a new current directory
@@ -56,6 +57,7 @@ Usage: luaw.exe [FILES] [-w] [-v] [-r] [-R] [-s PATH] [-p] [-c] [-Dvar=val]
 
 -w              With Lua version x.x.x
 -v              Prints the Lua version in use
+-q              Remove copyright/luajit message
 -r              Prevents lua core libraries from loading
 -R              Prevents lua environment variables from loading
 -s              Issues a new current directory
