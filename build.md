@@ -22,3 +22,21 @@ Configure above notes with set:
 
         Specify luajit if you want to use luajit
 ```
+
+### Examples
+```
+# Help
+build --help
+build /?
+build -?
+
+# Complete package, default luajit
+build driver luajit
+build package lua-5.3.5
+build package lua-5.2.4
+build package lua-5.1.5
+
+mkdir inst && build install inst
+
+build clean
+```
