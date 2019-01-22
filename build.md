@@ -1,4 +1,5 @@
 ### Usage
+```
 Usage:
 
         build.bat build lua-x.x.x              Builds the driver with a default package
@@ -20,3 +21,4 @@ Configure above notes with set:
         debug, debug_coverage, GCC, AR, MAKE, GCC_VER
 
         Specify luajit if you want to use luajit
+```
