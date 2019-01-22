@@ -18,3 +18,17 @@ Configure above notes with set:
         ZIP should be set to an unzipper that takes the .tar or .tar.gz. Defaults to 7zip.
         GIT should be set to the git program. Defaults to git in path.
 ```
+
+### Examples
+```
+# Help
+prepreqs --help
+prereqs /?
+prereqs -?
+
+# Downloading
+prereqs
+
+# Cleaning
+prereqs clean
+```
