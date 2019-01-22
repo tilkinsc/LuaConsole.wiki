@@ -36,7 +36,9 @@ build package lua-5.3.5
 build package lua-5.2.4
 build package lua-5.1.5
 
+# Installing
 mkdir inst && build install inst
 
+# Cleaning
 build clean
 ```
