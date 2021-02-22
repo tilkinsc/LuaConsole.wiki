@@ -1,22 +1,46 @@
 ### Usage
+
+Linux/Mac
+```
+Usage:
+    
+    prereqs.sh download         Downloads and extracts the dependencies
+    prereqs.sh clean            Cleans the environment of downloaded files
+    prereqs.sh reset            Removes and re-extracts the dependencies
+    prereqs.sh -? /? --help     Shows this help message
+    
+Notes:
+    Uses '7zip'	                ( apt-get install p7zip-full )
+    Uses 'git'                  ( apt-get install git        )
+
+Listens to these variables:
+    ZIP, GIT, and DLM
+    
+    ZIP should be set to tar or 7zip.       Defaults to tar.
+    GIT should be set to the git binary.    Defaults to git.
+    DLM should be set to wget or curl.      Defaults to curl.
+```
+
+Windows
 ```
 Usage:
 
-        prereqs.bat                              Downloads and extracts the lua files
-        prereqs.bat clean                        Cleans the environment of downloaded files
-        prereqs.bat -? /? --help                 Shows this help message
+    prereqs.bat download         Downloads and extracts the dependencies
+    prereqs.bat clean            Cleans the environment of downloaded files
+    prereqs.bat reset            Removes and re-extracts the dependencies
+    prereqs.bat -? /? --help     Shows this help message
 
 Notes:
-        Uses `7zip` found in Program Files    ( https://www.7-zip.org/download.html )
-        Uses `bitsadmin` for downloading      ( core to most windows installations  )
-        Uses `git` found in PATH              ( https://gitforwindows.org/          )
+    Uses '7zip'                  ( https://www.7-zip.org/download.html )
+    Uses 'bitsadmin'             ( core to most windows installations  )
+    Uses 'git'                   ( https://gitforwindows.org/          )
 
-Configure above notes with set:
-        ZIP, GIT, and DLM
+Listens to these variables:
+    ZIP, GIT, and DLM
 
-        DLM should be set to bitsadmin or wget or curl. Defaults to bitsadmin.
-        ZIP should be set to an unzipper that takes the .tar or .tar.gz. Defaults to 7zip.
-        GIT should be set to the git program. Defaults to git in path.
+    ZIP should be set to 7zip.                      Defaults to 7zip.
+    GIT should be set to the git binary.            Defaults to git.
+    DLM should be set to bitsadmin, wget or curl.   Defaults to bitsadmin.
 ```
 
 ### Examples
@@ -27,8 +51,11 @@ prereqs /?
 prereqs -?
 
 # Downloading
-prereqs
+prereqs download
 
-# Cleaning
+# Cleaning downloaded dependencies
 prereqs clean
+
+# Cleaning locally installed dependencies
+prereqs reset
 ```
