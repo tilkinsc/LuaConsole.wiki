@@ -46,7 +46,7 @@ Listens to these variables:
 ### Examples
 ```
 # Help
-prepreqs --help
+prereqs --help
 prereqs /?
 prereqs -?
 
