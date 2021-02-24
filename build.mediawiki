@@ -1,12 +1,15 @@
-### Usage
+
+__TOC__
+
+== Usage ==
 ```
 Usage:
 
-        build.bat build lua-x.x.x              Builds the driver with a default package
-        build.bat package lua-x.x.x            Creates packages for the driver
-        build.bat clean                        Cleans the environment of built files
-        build.bat install [directory]          Installs to a pre-created directory
-        build.bat -? /? --help                 Shows this help message
+        build build lua-x.x.x              Builds the driver with a default package
+        build package lua-x.x.x            Creates packages for the driver
+        build clean                        Cleans the environment of built files
+        build install [directory]          Installs to a pre-created directory
+        build -? /? --help                 Shows this help message
 
 Notes:
         Uses `debug` for debug binaries
@@ -23,7 +26,7 @@ Configure above notes with set:
         Specify luajit if you want to use luajit
 ```
 
-### Examples
+== Examples ==
 ```
 # Help
 build --help
@@ -37,7 +40,8 @@ build package lua-5.2.4
 build package lua-5.1.5
 
 # Installing
-mkdir inst && build install inst
+mkdir inst
+build install inst
 
 # Cleaning
 build clean
