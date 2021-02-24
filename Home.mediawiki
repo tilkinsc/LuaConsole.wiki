@@ -1,11 +1,12 @@
-Welcome to LuaConsole Wiki!  
+__TOC__ 
 
-### About
-LuaConsole is a CLI application designed to support lua51, lua52, lua53, and luajit while not breaking compatibility, but also adding some very QOL features. The at-birth goal for LuaConsole was to be better than PUC-Lua in terms of pretty code, more operation, and less bugs. Soon after I took a look at LuaJit and reworked it after exporting some functions to learn (and fix) them aka `jitsupport.c`. One other step was `luaadd.dll` which added a few debug things such as `stack_dump()` and primarily just current directory manipulation and terminal clearing. However, that was scrapped due to the complexity it added. `stack_dump()` was imported into the main project. See the website at [LuaConsole Website](https://tilkinsc.github.io/LuaConsole/)!   
+== About ==
 
-### Usage
+LuaConsole is a CLI application designed to support lua51, lua52, lua53, and luajit while not breaking compatibility, but also adding some very QOL features. The at-birth goal for LuaConsole was to be better than PUC-Lua in terms of pretty code, more operation, and less bugs. Soon after I took a look at LuaJit and reworked it after exporting some functions to learn (and fix) them aka jitsupport.c. One other step was luaadd.dll` which added a few debug things such as stack_dump() and primarily just current directory manipulation and terminal clearing. However, that was scrapped due to the complexity it added. stack_dump() was imported into the main project. See the website at the [https://tilkinsc.github.io/LuaConsole/ LuaConsole Website]!   
 
-#### LuaJIT
+== Usage ==
+
+=== LuaJIT ===
 ```
 LuaConsole | Version: 2/10/2021
 
@@ -42,7 +43,7 @@ Usage: luaw [-c] [FILES] [-w] [-v] [-q] [-r] [-R] [-s PATH] [-p] [-Dvar=val]
 -n 		Start of parameter section
 ```
 
-### PUC-Lua
+=== PUC-Lua ===
 ```
 LuaConsole | Version: 2/10/2021
 
@@ -75,7 +76,7 @@ Usage: luaw [-c] [FILES] [-w] [-v] [-q] [-r] [-R] [-s PATH] [-p] [-Dvar=val]
 -n              Start of parameter section
 ```
 
-### Example Error
+=== Example Error ===
 ```
  (Syntax) | Stack Top: 1 | [string "./"]:1: unexpected symbol near '.'
 ```
