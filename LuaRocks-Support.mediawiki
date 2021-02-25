@@ -30,7 +30,7 @@ variables = {
 }
 ```
 
-=== lua\luarocks\site_config.lua ===
+=== site_config.lua ===
 ```lua
 site_config.LUA_INTERPRETER=[[luaw]] -- name of lua interpreter exe
 site_config.LUAROCKS_UNAME_S=[[MINGW]]
