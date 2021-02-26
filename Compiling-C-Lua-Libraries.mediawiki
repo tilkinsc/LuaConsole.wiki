@@ -1,0 +1,174 @@
+__TOC__
+
+== Directory Listing ==
+The following files code listings will have this directory tree.
+
+=== MSVS ===
+```
+./lua_example.c
+./ltest.luajit.lua
+./ltest.lua542.lua
+./luaw.exe
+./liblcluajit.dll
+./liblclua-5.4.2.dll
+./libluajit.dll
+./libluajit.lib
+./libluajit.exp
+./liblua-5.4.2.dll
+./liblua-5.4.2.lib
+./liblua-5.4.2.exp
+./libs/luajit/example.dll
+./libs/lua542/example.dll
+```
+
+=== MingW64 ===
+```
+./lua_example.c
+./ltest.luajit.lua
+./ltest.lua542.lua
+./luaw.exe
+./liblcluajit.dll
+./liblclua-5.4.2.dll
+./libluajit.dll
+./liblua-5.4.2.dll
+./libs/luajit/example.dll
+./libs/lua542/example.dll
+```
+
+=== Linux ===
+```
+./lua_example.c
+./ltest.luajit.lua
+./ltest.lua542.lua
+./luaw
+./liblcluajit.dll
+./liblclua-5.4.2.dll
+./libluajit.dll
+./liblua-5.4.2.dll
+./libs/luajit/example.dll
+./libs/lua542/example.dll
+```
+
+== C Lua Library ==
+lua_example.c
+```C
+#include <stdio.h>
+
+#include "lua.h"
+#include "lualib.h"
+#include "lauxlib.h"
+
+
+#if defined(_MSC_VER)
+#	define LUA_EXPORT __declspec(dllexport)
+#else
+#	define LUA_EXPORT __attribute__((dllexport))
+#endif
+
+
+int luaexport_example(lua_State* L) {
+	puts("Hello World!");
+	return 0;
+}
+
+LUA_EXPORT int luaopen_example(lua_State* L) {
+	lua_pushcclosure(L, luaexport_example, 0);
+	lua_setglobal(L, "example");
+	return 0;
+}
+```
+
+== Lua Test File ==
+ltest.luajit.lua
+```lua
+require("libs.luajit.example")
+
+example()
+```
+
+ltest.luajit.lua
+```lua
+require("libs.lua542.example")
+
+example()
+```
+
+== Lua Run Script ==
+```batch
+luaw ltest.luajit.lua
+luaw -w luajit -lltest.luajit.lua
+luaw -w lua-5.4.2 -lltest.luajit.lua
+```
+
+== MSVS ==
+LuaConsole outputs a .lib .exp and .dll for each Lua version you package - both when creating the driver and packages. You will need to take the generated .lib and link against it. If you packaged luajit, you need the libluajit.lib for example. After building, these can be found in the bin directory.
+
+=== LuaConsole Build Script ===
+```batch
+REM vcvars64.bat
+
+build.msvs.bat driver luajit
+build.msvs.bat package lua-5.4.2
+```
+
+=== Build Script ===
+```batch
+REM vcvars64.bat
+
+mkdir libs
+mkdir libs\luajit
+mkdir libs\lua542
+
+cl.exe /O2 /D_USRDLL /D_WINDLL lua_example.c libluajit.dll /link /DLL /OUT:example.dll
+move example.dll libs\luajit
+move example.lib libs\luajit
+move example.exp libs\luajit
+
+cl.exe /O2 /D_USRDLL /D_WINDLL lua_example.c liblua-5.4.2.dll /link /DLL /OUT:example.dll
+move example.dll libs\lua542
+move example.lib libs\lua542
+move example.exp libs\lua542
+```
+
+== MinGW64 ==
+LuaConsole outputs a .dll for each Lua version you package - both when creating the driver and packages. You will need to take the generated .dll and link against it. If you packaged luajit, you need the libluajit.dll for example. After building, these can be found in the bin directory.
+
+=== LuaConsole Build Script ===
+```batch
+build.mingw.bat driver luajit
+build.mingw.bat package lua-5.4.2
+```
+
+=== Build Script ===
+```batch
+mkdir libs
+mkdir libs\luajit
+mkdir libs\lua542
+
+gcc -Wall -O2 -g0 -shared -o example.dll lua_example.c libluajit.dll
+move example.dll libs\luajit
+
+gcc -Wall -O2 -g0 -shared -o example.dll lua_example.c liblua-5.4.2.dll
+move example.dll libs\lua542
+```
+
+== Linux ==
+LuaConsole outputs a .so for each Lua version you package - both when creating the driver and packages. You will need to take the generated .so and link against it. If you packaged luajit, you need the libluajit.so for example. After building, these can be found in the bin directory.
+
+=== LuaConsole Build Script ===
+```bash
+./build.linux.sh driver luajit
+./build.linux.sh package lua-5.4.2
+```
+
+=== Build Script ===
+```batch
+mkdir -p libs/luajit
+mkdir -p libs/lua542
+
+gcc -Wall -O2 -g0 -fPIC -shared -Wl,-E -o example.so lua_example.c libluajit.dll
+mv example.so libs/luajit
+
+gcc -Wall -O2 -g0 -fPIC -shared -Wl,-E -o example.so lua_example.c liblua-5.4.2.dll
+mv example.so libs/lua542
+```
