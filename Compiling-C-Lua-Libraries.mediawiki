@@ -5,10 +5,15 @@ Following this thread, your directory tree will look like the following.
 
 === MSVS ===
 ```
+./res/testing.lua
+./lang/*
+./jit/*
+./dll/
 ./lua_example.c
 ./ltest.luajit.lua
 ./ltest.lua542.lua
 ./luaw.exe
+./lua.ico
 ./liblcluajit.dll
 ./liblclua-5.4.2.dll
 ./libluajit.dll
@@ -23,10 +28,15 @@ Following this thread, your directory tree will look like the following.
 
 === MingW64 ===
 ```
+./res/testing.lua
+./lang/*
+./jit/*
+./dll/
 ./lua_example.c
 ./ltest.luajit.lua
 ./ltest.lua542.lua
 ./luaw.exe
+./lua.ico
 ./liblcluajit.dll
 ./liblclua-5.4.2.dll
 ./libluajit.dll
@@ -37,16 +47,21 @@ Following this thread, your directory tree will look like the following.
 
 === Linux ===
 ```
+./res/testing.lua
+./lang/*
+./jit/*
+./dll/
 ./lua_example.c
 ./ltest.luajit.lua
 ./ltest.lua542.lua
 ./luaw
-./liblcluajit.dll
-./liblclua-5.4.2.dll
-./libluajit.dll
-./liblua-5.4.2.dll
-./libs/luajit/example.dll
-./libs/lua542/example.dll
+./lua.ico
+./liblcluajit.so
+./liblclua-5.4.2.so
+./libluajit.so
+./liblua-5.4.2.so
+./libs/luajit/example.so
+./libs/lua542/example.so
 ```
 
 == C Lua Library ==
@@ -94,10 +109,22 @@ example()
 ```
 
 == Lua Run Script ==
+
+=== Windows ===
 ```batch
-luaw ltest.luajit.lua
-luaw -w luajit -lltest.luajit.lua
-luaw -w lua-5.4.2 -lltest.luajit.lua
+luaw.exe ltest.luajit.lua
+luaw.exe -w luajit -lltest.luajit.lua
+luaw.exe -w lua-5.4.2 -lltest.luajit.lua
+```
+
+=== Linux ===
+```bash
+# Only need if self contained and following this thread
+LD_LIBRARY_PATH=".:$LD_LIBRARY_PATH"
+
+./luaw ltest.luajit.lua
+./luaw -w luajit -lltest.luajit.lua
+./luaw -w lua-5.4.2 -lltest.luajit.lua
 ```
 
 == MSVS ==
