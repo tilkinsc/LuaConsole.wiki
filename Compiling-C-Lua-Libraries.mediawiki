@@ -1,7 +1,7 @@
 __TOC__
 
 == Directory Listing ==
-The following files code listings will have this directory tree.
+Following this post, your directory tree will look like the following.
 
 === MSVS ===
 ```
