@@ -1,6 +1,6 @@
 LuaConsole has a few inputs into GCC or other environments. Simply put, you can build the driver in one command and a package in two - one being luajit the other being the actual package. For vanilla lua targets, a bit more is going on, but not much.
 
-Building the driver in one command,
+### Building the driver in one command,
 ```bash
 # mingw64
 gcc -Wall -O2 -Lsrc -Llib -Ldll -Iinclude -Isrc "-DDEFAULT_LUA=libluajit.dll" -o luaw.exe src/luadriver.c
@@ -9,7 +9,7 @@ gcc -Wall -O2 -Lsrc -Llib -Ldll -Iinclude -Isrc "-DDEFAULT_LUA=libluajit.dll" -o
 gcc -Wall -O2 -Lsrc -Llib -Ldll -Iinclude -Isrc "-DDEFAULT_LUA=libluajit.dll" -o luaw src/luadriver.c -ldl
 ```
 
-Building a package in one command,
+### Building a package in one command,
 ```bash
 # mingw64
 gcc -Wall -O2 -g0 -shared -Lsrc -Llib -Ldll -Iinclude -Isrc -DLC_LD_DLL -DLUA_JIT_51 -o liblcluajit.dll src/ldata.c src/jitsupport.c -lluajit
@@ -20,7 +20,7 @@ gcc -Wall -O2 -g0 -fPIC -shared -Wl,-E -Lsrc -Llib -Ldll -Iinclude -Isrc -DLC_LD
 
 Note: In packages, .dll and .so are named with the prefix lib. So renaming must happen with luajit.
 
-Building luajit in one command,
+### Building luajit in one command,
 ```bash
 # mingw64
 make "-j%NUMBER_OF_PROCESSORS%"
@@ -29,7 +29,7 @@ make "-j%NUMBER_OF_PROCESSORS%"
 make "-j$(nproc)"
 ```
 
-Building lua in four commands,
+### Building lua in four commands,
 ```bash
 REM mingw64
 gcc -std=gnu99 -Wall -O2 -g0 -c *.c
