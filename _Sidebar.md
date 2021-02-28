@@ -1,4 +1,4 @@
-||
+| LuaConsole |
 | ------- |
 | License |
 | [![License](https://img.shields.io/github/license/tilkinsc/LuaConsole.svg)](https://github.com/tilkinsc/LuaConsole/blob/master/LICENSE) |
