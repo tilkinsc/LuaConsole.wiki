@@ -2,7 +2,7 @@ LuaConsole has a few inputs into GCC or other environments. Simply put, you can 
 
 ### Building the driver in one command
 ```bash
-# mingw64
+REM mingw64
 gcc -Wall -O2 -Lsrc -Llib -Ldll -Iinclude -Isrc "-DDEFAULT_LUA=libluajit.dll" -o luaw.exe src/luadriver.c
 
 # linux
@@ -11,7 +11,7 @@ gcc -Wall -O2 -Lsrc -Llib -Ldll -Iinclude -Isrc "-DDEFAULT_LUA=libluajit.dll" -o
 
 ### Building a package in one command
 ```bash
-# mingw64
+REM mingw64
 gcc -Wall -O2 -g0 -shared -Lsrc -Llib -Ldll -Iinclude -Isrc -DLC_LD_DLL -DLUA_JIT_51 -o liblcluajit.dll src/ldata.c src/jitsupport.c -lluajit
 
 #linux
@@ -22,7 +22,7 @@ Note: In packages, .dll and .so are named with the prefix lib. So renaming must 
 
 ### Building luajit in one command
 ```bash
-# mingw64
+REM mingw64
 make "-j%NUMBER_OF_PROCESSORS%"
 
 # linux
